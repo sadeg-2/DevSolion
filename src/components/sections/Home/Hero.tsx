@@ -2,15 +2,15 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, Code, Rocket } from "lucide-react";
+import { ArrowRight, Rocket } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 dark:bg-primary/30 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 dark:bg-accent/30 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
@@ -24,10 +24,10 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center space-x-2 bg-white dark:bg-gray-800 px-4 py-2 rounded-full shadow-md mb-6"
+            className="inline-flex items-center space-x-2 bg-white dark:bg-slate-800 dark:border dark:border-slate-700 px-4 py-2 rounded-full shadow-md dark:shadow-slate-900/50 mb-6"
           >
             <Rocket className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">
+            <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
               Building the future, one line at a time
             </span>
           </motion.div>
@@ -44,7 +44,7 @@ export function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
             We craft cutting-edge software solutions that drive innovation and
             accelerate your business growth.
           </p>
@@ -74,19 +74,19 @@ export function Hero() {
           >
             <div>
               <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-gray-600 dark:text-gray-300">
                 Projects Delivered
               </div>
             </div>
             <div>
               <div className="text-4xl font-bold text-accent mb-2">30+</div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-gray-600 dark:text-gray-300">
                 Happy Clients
               </div>
             </div>
             <div>
               <div className="text-4xl font-bold text-pink-500 mb-2">6</div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-gray-600 dark:text-gray-300">
                 Expert Team
               </div>
             </div>

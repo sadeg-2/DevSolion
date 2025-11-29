@@ -6,7 +6,7 @@ import { Mail, MessageSquare } from "lucide-react";
 
 export function ContactCTA() {
   return (
-    <section className="py-20 bg-gradient-to-br from-primary to-accent">
+    <section className="py-20 bg-gradient-to-br from-primary to-accent dark:from-blue-900 dark:to-purple-900 text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

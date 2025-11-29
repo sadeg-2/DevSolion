@@ -3,11 +3,10 @@
 import { motion } from "framer-motion";
 import { services } from "@/lib/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { generateMetadata } from "@/lib/seo/metadata";
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 py-20">
+    <div className="min-h-screen bg-white dark:bg-slate-950 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Our Services"
@@ -22,7 +21,7 @@ export default function ServicesPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="p-8 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary hover:shadow-xl dark:hover:shadow-slate-900/60 transition-all duration-300"
+              className="p-8 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:shadow-xl dark:hover:shadow-slate-900/60 transition-all duration-300"
             >
               <div className="text-5xl mb-4">{service.icon}</div>
               <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white">

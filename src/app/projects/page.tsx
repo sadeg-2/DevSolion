@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-20">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Our Projects"
@@ -22,9 +22,9 @@ export default function ProjectsPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 }}
-              className="group rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-md hover:shadow-2xl dark:shadow-slate-900/60 transition-all duration-300"
+              className="group rounded-xl overflow-hidden bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl dark:shadow-slate-900/60 transition-all duration-300 border border-gray-100 dark:border-slate-700"
             >
-              <div className="relative h-56 overflow-hidden bg-gray-200 dark:bg-gray-700">
+              <div className="relative h-56 overflow-hidden bg-gray-200 dark:bg-slate-700">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
                   className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium">
+                <div className="absolute top-4 right-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium shadow-sm">
                   {project.category}
                 </div>
               </div>

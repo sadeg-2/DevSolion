@@ -18,7 +18,7 @@ export function ServicesPreview() {
           centered
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {previewServices.map((service, index) => (
             <motion.div
               key={service.id}
@@ -26,7 +26,7 @@ export function ServicesPreview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group p-6 rounded-xl bg-gray-50 dark:bg-gray-800 hover:shadow-xl dark:hover:shadow-slate-900/60 transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary"
+              className="group p-6 rounded-xl bg-gray-50 dark:bg-slate-800 hover:shadow-xl dark:hover:shadow-slate-900/60 transition-all duration-300 border border-gray-100 dark:border-slate-700 hover:border-primary dark:hover:border-primary"
             >
               <div className="text-4xl mb-4">{service.icon}</div>
               <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">

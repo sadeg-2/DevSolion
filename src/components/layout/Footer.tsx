@@ -2,120 +2,128 @@
 
 import Link from "next/link";
 import { Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/translations";
 
 export function Footer() {
+  const t = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-50 dark:bg-slate-950 border-t border-gray-200 dark:border-slate-800 pt-16 pb-8">
+    <footer className="bg-white dark:bg-slate-950 border-t border-gray-100 dark:border-slate-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
           <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center text-white text-sm font-bold">
-                DS
+            <Link href="/" className="flex items-center space-x-2 mb-4 group">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:shadow-primary/50 transition-all duration-300">
+                D
               </div>
-              <span className="font-bold text-xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
                 DevSolion
               </span>
             </Link>
-            <p className="text-gray-600 dark:text-gray-400 max-w-md leading-relaxed">
-              Building innovative digital solutions that transform businesses.
-              We specialize in web, mobile, and cloud development.
+            <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-sm leading-relaxed">
+              {t.footer.about}
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-bold mb-4 text-gray-900 dark:text-white">
-              Quick Links
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/services"
-                  className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
-                >
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/team"
-                  className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
-                >
-                  Team
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h3 className="font-bold mb-4 text-gray-900 dark:text-white">
-              Follow Us
-            </h3>
             <div className="flex space-x-4">
               <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-slate-800 hover:bg-primary hover:text-white transition-colors"
+                href="#"
+                className="text-gray-400 hover:text-primary transition-colors transform hover:scale-110 duration-200"
                 aria-label="GitHub"
               >
                 <Github className="w-5 h-5" />
               </a>
               <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-slate-800 hover:bg-primary hover:text-white transition-colors"
+                href="#"
+                className="text-gray-400 hover:text-primary transition-colors transform hover:scale-110 duration-200"
                 aria-label="Twitter"
               >
                 <Twitter className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-slate-800 hover:bg-primary hover:text-white transition-colors"
+                href="#"
+                className="text-gray-400 hover:text-primary transition-colors transform hover:scale-110 duration-200"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
                 href="mailto:hello@devsolion.com"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-slate-800 hover:bg-primary hover:text-white transition-colors"
+                className="text-gray-400 hover:text-primary transition-colors transform hover:scale-110 duration-200"
                 aria-label="Email"
               >
                 <Mail className="w-5 h-5" />
               </a>
             </div>
           </div>
+
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">
+              {t.footer.quick_links}
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/services"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.nav.services}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/projects"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.nav.projects}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/team"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.nav.team}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.nav.contact}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">
+              {t.footer.legal}
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/privacy"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.footer.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors"
+                >
+                  {t.footer.terms}
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-200 dark:border-slate-800 text-center text-gray-600 dark:text-gray-400">
+        <div className="pt-8 border-t border-gray-100 dark:border-slate-800 text-center text-gray-500 dark:text-gray-400 text-sm">
           <p>
-            &copy; {currentYear} DevSolion. All rights reserved. Built with ❤️
-            using Next.js
+            &copy; {currentYear} DevSolion. {t.footer.copyright}
           </p>
         </div>
       </div>

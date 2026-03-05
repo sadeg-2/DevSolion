@@ -2,19 +2,20 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { services } from "@/lib/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/translations";
 
 export function ServicesPreview() {
-  const previewServices = services.slice(0, 6);
+  const t = useTranslation();
+  const previewServices = t.services_data.slice(0, 6);
 
   return (
     <section className="py-20 bg-white dark:bg-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Our Services"
-          subtitle="Comprehensive solutions tailored to your business needs"
+          title={t.services.title}
+          subtitle={t.services.subtitle}
           centered
         />
 
@@ -41,7 +42,7 @@ export function ServicesPreview() {
                     key={idx}
                     className="text-sm text-gray-600 dark:text-gray-400 flex items-center"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary mr-2" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mr-2 rtl:mr-0 rtl:ml-2" />
                     {feature}
                   </li>
                 ))}
@@ -55,8 +56,8 @@ export function ServicesPreview() {
             href="/services"
             className="inline-flex items-center text-primary hover:text-accent font-medium transition-colors group"
           >
-            View All Services
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            {t.services.view_all}
+            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform rtl:rotate-180" />
           </Link>
         </div>
       </div>

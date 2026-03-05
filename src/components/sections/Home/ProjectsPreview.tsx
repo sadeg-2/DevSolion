@@ -3,19 +3,20 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { projects } from "@/lib/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/translations";
 
 export function ProjectsPreview() {
-  const previewProjects = projects.slice(0, 6);
+  const t = useTranslation();
+  const previewProjects = t.projects_data.slice(0, 6);
 
   return (
     <section className="py-20 bg-gray-50 dark:bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Featured Projects"
-          subtitle="Explore our latest work and success stories"
+          title={t.projects.title}
+          subtitle={t.projects.subtitle}
           centered
         />
 
@@ -67,8 +68,8 @@ export function ProjectsPreview() {
             href="/projects"
             className="inline-flex items-center text-primary hover:text-accent font-medium transition-colors group"
           >
-            View All Projects
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            {t.projects.view_all}
+            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform rtl:rotate-180" />
           </Link>
         </div>
       </div>

@@ -7,13 +7,9 @@ import { useEffect, useState } from "react";
 import { useUIStore } from "@/lib/store/ui";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/team", label: "Team" },
-  { href: "/contact", label: "Contact" },
-];
+import { useTranslation } from "@/lib/i18n/translations";
+import { useLanguageStore } from "@/lib/store/language";
+import { Globe } from "lucide-react";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -46,9 +42,46 @@ export function ThemeToggle() {
   );
 }
 
+export function LanguageToggle() {
+  const { language, toggleLanguage } = useLanguageStore();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <button className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+        <div className="w-5 h-5" />
+      </button>
+    );
+  }
+
+  return (
+    <button
+      onClick={toggleLanguage}
+      className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center gap-2 font-medium text-sm"
+      aria-label="Toggle language"
+    >
+      <Globe className="w-4 h-4" />
+      <span>{language === "en" ? "AR" : "EN"}</span>
+    </button>
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const { mobileMenuOpen, toggleMenu, closeMenu } = useUIStore();
+  const t = useTranslation();
+
+  const navLinks = [
+    { href: "/", label: t.nav.home },
+    { href: "/services", label: t.nav.services },
+    { href: "/projects", label: t.nav.projects },
+    { href: "/team", label: t.nav.team },
+    { href: "/contact", label: t.nav.contact },
+  ];
 
   return (
     <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-slate-800">
@@ -87,6 +120,7 @@ export function Navbar() {
 
           {/* Right side buttons */}
           <div className="flex items-center space-x-3">
+            <LanguageToggle />
             <ThemeToggle />
 
             {/* Mobile menu button */}

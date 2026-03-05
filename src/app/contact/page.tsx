@@ -1,242 +1,245 @@
-"use client";
+'use client';
 
-import { useState, FormEvent } from "react";
-import { motion } from "framer-motion";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { useUIStore } from "@/lib/store/ui";
-import { Mail, MapPin, Phone, CheckCircle2 } from "lucide-react";
+import { motion } from 'framer-motion';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Button } from '@/components/ui/Button';
+import { Mail, MapPin, Phone, Clock, Send, CheckCircle, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { useUIStore } from '@/lib/store/ui';
+import { useTranslation } from '@/lib/i18n/translations';
 
 export default function ContactPage() {
+  const t = useTranslation();
   const { contactStatus, setContactStatus } = useUIStore();
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
   });
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setContactStatus("loading");
+    setContactStatus('loading');
 
     // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    setContactStatus('success');
+    setFormData({ name: '', email: '', subject: '', message: '' });
+
+    // Reset status after 3 seconds
     setTimeout(() => {
-      setContactStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      
-      // Reset status after 5 seconds
-      setTimeout(() => {
-        setContactStatus("idle");
-      }, 5000);
-    }, 1500);
+      setContactStatus('idle');
+    }, 3000);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 py-20">
+    <div className="pt-32 pb-20 bg-white dark:bg-slate-950 min-h-screen transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          title="Get In Touch"
-          subtitle="Have a project in mind? Let's discuss how we can help you achieve your goals."
-          centered
-        />
+        <SectionHeading title={t.contact.title} subtitle={t.contact.subtitle} centered />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
-          {/* Contact Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16">
+          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-md dark:shadow-slate-900/60 border border-gray-100 dark:border-slate-700"
+            transition={{ delay: 0.2 }}
+            className="space-y-8"
           >
-            {contactStatus === "success" ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <CheckCircle2 className="w-20 h-20 text-green-500 mb-4" />
-                <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">
-                  Thank You!
+            <div className="bg-gray-50 dark:bg-slate-800 p-8 rounded-2xl border border-gray-100 dark:border-slate-700">
+              <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                <div className="p-3 bg-primary/10 rounded-lg text-primary">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                    {t.contact.info.email}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300">hello@devsolion.com</p>
+                  <p className="text-gray-600 dark:text-gray-300">support@devsolion.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 dark:bg-slate-800 p-8 rounded-2xl border border-gray-100 dark:border-slate-700">
+              <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                <div className="p-3 bg-primary/10 rounded-lg text-primary">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                    {t.contact.info.phone}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300">+1 (555) 123-4567</p>
+                  <p className="text-gray-600 dark:text-gray-300">+1 (555) 987-6543</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 dark:bg-slate-800 p-8 rounded-2xl border border-gray-100 dark:border-slate-700">
+              <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                <div className="p-3 bg-primary/10 rounded-lg text-primary">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                    {t.contact.info.office}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300">123 Innovation Drive</p>
+                  <p className="text-gray-600 dark:text-gray-300">Tech Valley, CA 94043</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 dark:bg-slate-800 p-8 rounded-2xl border border-gray-100 dark:border-slate-700">
+              <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                <div className="p-3 bg-primary/10 rounded-lg text-primary">
+                  <Clock className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
+                    {t.contact.info.hours}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    {t.contact.info.days.mon_fri}: 9:00 AM - 6:00 PM
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    {t.contact.info.days.sat}: 10:00 AM - 4:00 PM
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    {t.contact.info.days.sun}: {t.contact.info.days.closed}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 }}
+            className="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl dark:shadow-slate-900/50 border border-gray-100 dark:border-slate-700"
+          >
+            {contactStatus === 'success' ? (
+              <div className="h-full flex flex-col items-center justify-center text-center py-12">
+                <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-6">
+                  <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  {t.contact.form.success_title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  We&apos;ve received your message and will get back to you soon.
+                <p className="text-gray-600 dark:text-gray-300 max-w-xs mx-auto">
+                  {t.contact.form.success_message}
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="name"
+                      className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >
+                      {t.contact.form.name}
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white"
+                      placeholder="John Doe"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="email"
+                      className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >
+                      {t.contact.form.email}
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white"
+                      placeholder="john@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
                   <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                    htmlFor="subject"
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
-                    Name
+                    {t.contact.form.subject}
                   </label>
                   <input
                     type="text"
-                    id="name"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
                     required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                    placeholder="Your name"
+                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white"
+                    placeholder="Project Inquiry"
                   />
                 </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-                <div>
+
+                <div className="space-y-2">
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
-                    Message
+                    {t.contact.form.message}
                   </label>
                   <textarea
                     id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
                     required
                     rows={6}
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none dark:text-white"
                     placeholder="Tell us about your project..."
                   />
                 </div>
+
                 <Button
                   type="submit"
                   variant="primary"
-                  className="w-full"
-                  onClick={undefined}
+                  className="w-full py-4 text-lg"
+                  // disabled={contactStatus === "loading"}
                 >
-                  {contactStatus === "loading" ? (
+                  {contactStatus === 'loading' ? (
                     <>
-                      <svg
-                        className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
-                      </svg>
-                      Sending...
+                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                      {t.contact.form.sending}
                     </>
                   ) : (
                     <>
-                      <Mail className="mr-2 w-5 h-5" />
-                      Send Message
+                      <Send className="w-5 h-5 mr-2 rtl:ml-2 rtl:mr-0" />
+                      {t.contact.form.send}
                     </>
                   )}
                 </Button>
               </form>
             )}
-          </motion.div>
-
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-8"
-          >
-            <div>
-              <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
-                Contact Information
-              </h3>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
-                    <Mail className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                      Email
-                    </h4>
-                    <a
-                      href="mailto:hello@devsolion.com"
-                      className="text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
-                    >
-                      hello@devsolion.com
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
-                    <Phone className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                      Phone
-                    </h4>
-                    <a
-                      href="tel:+1234567890"
-                      className="text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
-                    >
-                      +1 (234) 567-890
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
-                    <MapPin className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                      Office
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      123 Tech Street
-                      <br />
-                      San Francisco, CA 94105
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-md dark:shadow-slate-900/60 border border-gray-100 dark:border-slate-700">
-              <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
-                Office Hours
-              </h3>
-              <div className="space-y-2 text-gray-600 dark:text-gray-300">
-                <div className="flex justify-between">
-                  <span>Monday - Friday:</span>
-                  <span className="font-medium">9:00 AM - 6:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Saturday:</span>
-                  <span className="font-medium">10:00 AM - 4:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Sunday:</span>
-                  <span className="font-medium">Closed</span>
-                </div>
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>

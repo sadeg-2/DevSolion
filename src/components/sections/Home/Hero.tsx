@@ -2,96 +2,98 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, Rocket } from "lucide-react";
+import { ArrowRight, Code2, Rocket, Users } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/translations";
 
 export function Hero() {
+  const t = useTranslation();
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900">
-      {/* Animated background elements */}
+    <section className="relative pt-32 pb-20 overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
+      {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 dark:bg-primary/30 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 dark:bg-accent/30 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-40 -left-20 w-72 h-72 bg-accent/20 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center space-x-2 bg-white dark:bg-slate-800 dark:border dark:border-slate-700 px-4 py-2 rounded-full shadow-md dark:shadow-slate-900/50 mb-6"
-          >
-            <Rocket className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              Building the future, one line at a time
-            </span>
-          </motion.div>
-
-          {/* Main Heading */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-primary via-accent to-pink-500 bg-clip-text text-transparent">
-              Transform Ideas
-            </span>
-            <br />
-            <span className="text-gray-900 dark:text-white">
-              Into Digital Reality
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
-            We craft cutting-edge software solutions that drive innovation and
-            accelerate your business growth.
-          </p>
-
-          {/* CTA Buttons */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-slate-800 text-sm font-medium text-primary mb-8"
           >
-            <Button href="/projects" variant="primary" className="group">
-              View Our Work
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <Rocket className="w-4 h-4 mr-2" />
+            {t.hero.badge}
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-5xl md:text-7xl font-bold tracking-tight text-gray-900 dark:text-white mb-8"
+          >
+            {t.hero.title}
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed"
+          >
+            {t.hero.subtitle}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Button href="/projects" variant="primary" size="lg">
+              {t.hero.cta_primary}
+              <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button href="/contact" variant="outline">
-              Get In Touch
+            <Button href="/contact" variant="outline" size="lg">
+              {t.hero.cta_secondary}
             </Button>
           </motion.div>
 
           {/* Stats */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-20 border-t border-gray-200 dark:border-slate-800 pt-10"
           >
             <div>
-              <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-gray-600 dark:text-gray-300">
-                Projects Delivered
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                50+
+              </div>
+              <div className="text-gray-600 dark:text-gray-400">
+                {t.hero.stats.projects}
               </div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent mb-2">30+</div>
-              <div className="text-gray-600 dark:text-gray-300">
-                Happy Clients
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                30+
+              </div>
+              <div className="text-gray-600 dark:text-gray-400">
+                {t.hero.stats.clients}
               </div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-pink-500 mb-2">6</div>
-              <div className="text-gray-600 dark:text-gray-300">
-                Expert Team
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                5+
+              </div>
+              <div className="text-gray-600 dark:text-gray-400">
+                {t.hero.stats.experience}
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

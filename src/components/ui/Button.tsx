@@ -8,6 +8,7 @@ interface ButtonProps {
   variant?: "primary" | "secondary" | "outline";
   className?: string;
   type?: "button" | "submit" | "reset";
+  size?: "sm" | "md" | "lg";
 }
 
 export function Button({
@@ -17,9 +18,15 @@ export function Button({
   variant = "primary",
   className = "",
   type = "button",
+  size = "md",
 }: ButtonProps) {
   const baseClasses =
-    "inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary";
+    "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary";
+  const sizeClasses = {
+    sm: "px-3 py-2 text-sm",
+    md: "px-6 py-3",
+    lg: "px-8 py-4 text-lg",
+  }[size];
 
   const variantClasses = {
     primary:
@@ -30,7 +37,7 @@ export function Button({
       "border-2 border-primary text-primary hover:bg-primary hover:text-white dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-white",
   };
 
-  const classes = `${baseClasses} ${variantClasses[variant]} ${className}`;
+  const classes = `${baseClasses} ${sizeClasses} ${variantClasses[variant]} ${className}`;
 
   if (href) {
     return (
